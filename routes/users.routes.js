@@ -4,15 +4,16 @@ import {
   createUser,
   updateUser,
   patchUser,
-  deleteUser
+  deleteUser,
+  validateUserId
 } from "../controller/user.Controller.js";
 
 const router = express.Router();
 
 router.get("/", getUser);
 router.post("/", createUser);
-router.put("/:id", updateUser);
-router.patch("/:id", patchUser);   
-router.delete("/:id", deleteUser);
+router.put("/:id",validateUserId, updateUser);
+router.patch("/:id",validateUserId, patchUser);   
+router.delete("/:id",validateUserId, deleteUser);
 
 export default router;

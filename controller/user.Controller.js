@@ -134,3 +134,17 @@ export const deleteUser = (req, res) => {
     });
   }
 };
+
+/* MIDDLEWARE – VALIDATE USER ID */
+export const validateUserId = (req, res, next) => {
+  const { id } = req.params;
+
+  if (!id || id.length < 5) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid user ID"
+    });
+  }
+
+  next();
+};
