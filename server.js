@@ -1,4 +1,5 @@
 import app from "./app.js";
+import chalk from "chalk";
 app.listen(5000,() =>{
-    console.log("server is running");
+    console.log(chalk.green("server is running"));
 });
